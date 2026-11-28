@@ -189,3 +189,39 @@
         </div>
     </div>
 </div>
+
+<!--<ul class="$name$ justify-content-center">-->
+<!--    <li class="$name$-item">-->
+<!--        $END$-->
+<!--    </li>-->
+<!--</ul>-->
+<!---->
+<!--<div class="col-12 col-lg-3">-->
+<!--    <div class="mb-3">-->
+<!--        <label for="$label$">$label$:</label>-->
+<!--        <select class="form-control select2" name="$label$" id="$label$">-->
+<!--            <option value="" disabled selected>-</option>-->
+<!--            $END$-->
+<!--        </select>-->
+<!--    </div>-->
+<!--</div>-->
+<!---->
+<!--<div class="col-12 col-lg-3">-->
+<!--    <div class="mb-3">-->
+<!--        <label for="$label$">$label$:</label>-->
+<!--        <input type="text" class="form-control" name="$label$" id="$label$" value="" placeholder="">-->
+<!--    </div>-->
+<!--</div>-->
+<!--$END$-->
+<!---->
+<!--<div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">-->
+<!--    <h6 class="font-weight-bold text-primary">$End$</h6>-->
+<!--</div>-->
+<!---->
+<?php //foreach($Arr$ as $item$): ?>
+<!--    $END$-->
+<?php //endforeach; ?>
+<!---->
+<!--<a href="$href$" class="btn btn-primary">-->
+<!--    <i class="$icon$"></i> $END$-->
+<!--</a>-->

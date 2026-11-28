@@ -3,7 +3,6 @@ declare(strict_types=1);
 namespace Com\Daw2\Models\practicarexamen;
 
 use Com\Daw2\Core\BaseDbModel;
-use Com\Daw2\Libraries\SQLConditions;
 use PDO;
 use PDOException;
 

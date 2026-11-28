@@ -130,7 +130,7 @@ class TrabajadorPracController extends BaseController
 
         $model = new TrabajadorPracModel();
         $empleado = $model->getTrabajadorToEdit($username);
-        $camposForm=['username','salarioBruto','retencionIRPF','nombre_rol', 'country_name'];
+        $camposForm=['username','salarioBruto','retencionIRPF','id_rol', 'id_country'];
         $cambios = [];
         foreach ($camposForm as $campo) {
             if (isset($_POST[$campo]) && $_POST[$campo] != $empleado[$campo]) {

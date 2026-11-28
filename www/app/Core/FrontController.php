@@ -569,6 +569,60 @@ class FrontController
             'get'
         );
 
+        ROUTE::add(
+            '/tr', function ()
+        {
+            $controlador = new \Com\Daw2\Controllers\practicarexamen2\trController();
+            $controlador->getFilteredTrabajadores();
+        },
+            'get'
+        );
+
+        Route::add(
+            '/tr/new', function ()
+        {
+            $controlador = new \Com\Daw2\Controllers\practicarexamen2\trController();
+            $controlador->new();
+        },
+            'get'
+        );
+
+        Route::add(
+            '/tr/new', function ()
+        {
+            $controlador = new \Com\Daw2\Controllers\practicarexamen2\trController();
+            $controlador->doNew();
+        },
+            'post'
+        );
+
+        ROUTE::add(
+            '/tr/edit/([a-zA-Z0-9_-]+)', function($username)
+        {
+            $controlador = new \Com\Daw2\Controllers\practicarexamen2\trController();
+            $controlador->edit($username);
+        },
+            'get'
+        );
+
+        ROUTE::add(
+            '/tr/edit/([a-zA-Z0-9_-]+)', function($username)
+        {
+            $controlador = new \Com\Daw2\Controllers\practicarexamen2\trController();
+            $controlador->doedit($username);
+        },
+            'post'
+        );
+
+        ROUTE::add(
+            '/tr/delete/([a-zA-Z0-9_-]+)', function($username)
+        {
+            $controlador = new \Com\Daw2\Controllers\practicarexamen2\trController();
+            $controlador->delete($username);
+        },
+            'get'
+        );
+
         Route::add(
             '/login',
             function () {
