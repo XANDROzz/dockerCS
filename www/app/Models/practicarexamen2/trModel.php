@@ -143,19 +143,16 @@ class trModel extends BaseDbModel
 
     public function doEdit(string $username, array $cambios): bool
     {
-        if(!empty($cambios)){
-            $sql= self::UPDATE;
-            $condiciones = [];
-            $values = ['usernameOG' => $username];
-            foreach ($cambios as $cambio => $value) {
-                $condiciones[] = "$cambio = :$cambio";
-                $values[$cambio] = $value;
-            }
-            $sql.= implode(', ', $condiciones) . " WHERE username = :usernameOG ";
-            $stmnt = $this->pdo->prepare($sql);
-            return $stmnt->execute($values);
+        $sql= self::UPDATE;
+        $condiciones = [];
+        $values = ['usernameOG' => $username];
+        foreach ($cambios as $cambio => $value) {
+            $condiciones[] = "$cambio = :$cambio";
+            $values[$cambio] = $value;
         }
-        return false;
+        $sql.= implode(', ', $condiciones) . " WHERE username = :usernameOG ";
+        $stmnt = $this->pdo->prepare($sql);
+        return $stmnt->execute($values);
     }
 
     public function delete(string $username): bool

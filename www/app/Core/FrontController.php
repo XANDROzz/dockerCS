@@ -624,6 +624,60 @@ class FrontController
         );
 
         Route::add(
+            '/usr', function ()
+        {
+            $controlador = new \Com\Daw2\Controllers\practicarexamen3\UsrController();
+            $controlador->getUsr();
+        },
+            'get'
+        );
+
+        Route::add(
+            '/usr/new', function ()
+        {
+            $controlador = new \Com\Daw2\Controllers\practicarexamen3\UsrController();
+            $controlador->new();
+        },
+            'get'
+        );
+
+        Route::add(
+            '/usr/new', function ()
+        {
+            $controlador = new \Com\Daw2\Controllers\practicarexamen3\UsrController();
+            $controlador->doNew();
+        },
+            'post'
+        );
+
+        Route::add(
+            '/usr/edit/([a-zA-Z0-9_-]+)', function ($nombre)
+        {
+            $controlador = new \Com\Daw2\Controllers\practicarexamen3\UsrController();
+            $controlador->edit($nombre);
+        },
+            'get'
+        );
+
+        Route::add(
+            '/usr/edit/([a-zA-Z0-9_-]+)', function ($nombre)
+        {
+            $controlador = new \Com\Daw2\Controllers\practicarexamen3\UsrController();
+            $controlador->doEdit($nombre);
+        },
+            'post'
+        );
+
+        Route::add(
+            '/usr/delete/([a-zA-Z0-9_-]+)', function ($nombre)
+        {
+            $controlador = new \Com\Daw2\Controllers\practicarexamen3\UsrController();
+            $controlador->delete($nombre);
+        },
+            'get'
+        );
+
+        Route::add(
             '/login',
             function () {
                 $controlador = new \Com\Daw2\Controllers\UsuarioController();
