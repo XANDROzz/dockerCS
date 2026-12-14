@@ -9,6 +9,9 @@ use Com\Daw2\Models\practicarexamen3\UsrModel;
 
 class UsrController extends BaseController
 {
+    private const int ROL_ADMIN = 1;
+    private const int ROL_ENCARGADO = 2;
+    private const int ROL_STAFF = 3;
     public function getUsr():void
     {
         $data = array(
@@ -178,4 +181,64 @@ class UsrController extends BaseController
         header('location: http://localhost:8080/usr');
         exit;
     }
+
+    public function login(bool $error = false): void
+    {
+        $this->view->show('login.view.php', ['error' => $error]);
+    }
+
+    public function doLogin(): void
+    {
+        $error = false;
+        if(!empty($_POST['email']) && !empty($_POST['pass'])){
+            $email = $_POST['email'];
+            $password = $_POST['pass'];
+            $model = new UsrModel();
+            $usuario = $model->getByEmail($email);
+            if($usuario !== false && password_verify($password, $usuario['pass'])) {
+                session_regenerate_id(true);
+                $_SESSION['usuario'] = null;
+                $model->refreshLastDate((int)$usuario['id_usuario']);
+                $_SESSION['permisos'] = $this->getPermisos((int)$usuario['id_rol']);
+            } else {
+                $error = true;
+            }
+        } else {
+            $error = true;
+        }
+        if(!$error) {
+            header('Location: /');
+        } else {
+            $this->login(true);
+        }
+    }
+
+    private function getPermisos(int $idRol): array {
+        $permisos = [
+            'trabajadores' => '',
+            'usuarios-sistema' => '',
+            'operadores' => '',
+            'iterativas' => ''
+        ];
+        return match ($idRol) {
+            self::ROL_ADMIN => array_merge($permisos, [
+                'trabajadores' => 'rwd',
+                'usuarios-sistema' => 'rwd',
+                'operadores' => 'r',
+                'iterativas' => 'r'
+            ]),
+            self::ROL_ENCARGADO => array_merge($permisos, [
+                'trabajadores' => 'r',
+                'operadores' => 'r',
+                'iterativas' => 'r'
+            ]),
+            self::ROL_STAFF => array_merge($permisos, [
+                'operadores' => 'r',
+                'iterativas' => 'r'
+            ]),
+            default => $permisos
+        };
+    }
+
+
 }

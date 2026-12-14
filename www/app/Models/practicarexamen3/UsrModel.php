@@ -21,6 +21,7 @@ class UsrModel extends BaseDbModel
     private const string SELECT = " SELECT us.*, auxr.rol ";
     private const string FROM = " FROM usuario_sistema us LEFT JOIN aux_rol auxr ON us.id_rol = auxr.id_rol ";
     private const string SELECT_COUNT = " SELECT COUNT(*) ";
+    private const string SELECT_FROM_PASS = "SELECT us.nombre, auxr.rol, us.email, us.idioma, us.last_date, us.baja, us.pass FROM usuario_sistema us LEFT JOIN aux_rol auxr ON us.id_rol = auxr.id_rol";
     private const string INSERT = " INSERT INTO usuario_sistema (nombre, id_rol, email, idioma, last_date, pass, baja) VALUES ";
     private const string UPDATE = " UPDATE usuario_sistema SET ";
     private const string DELETE = " DELETE FROM usuario_sistema ";
@@ -159,5 +160,20 @@ class UsrModel extends BaseDbModel
         $sql = self::DELETE . " WHERE nombre = :nombre ";
         $stmt = $this->pdo->prepare($sql);
         return $stmt->execute(["nombre" => $nombre]);
+    }
+
+    public function getByEmail(string $email): false|array
+    {
+        $sql = self::SELECT_FROM_PASS . " WHERE email = :email";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['email' => $email]);
+        return $stmt->fetch();
+    }
+
+    public function refreshLastDate(int $idUsuario):bool
+    {
+        $sql = self::UPDATE . "last_date=NOW() WHERE id_usuario = $idUsuario ";
+        $stmt = $this->pdo->prepare($sql);
+        return $stmt->execute();
     }
 }

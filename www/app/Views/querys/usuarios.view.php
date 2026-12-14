@@ -80,6 +80,10 @@
         </div>
     </div>
     <table id="tabladatos" class="table table-striped">
+        <div class="col-12 py-3 d-flex justify-content-between align-items-center text-primary">
+            <h6 class="font-weight-bold">Usuarios</h6>
+            <a href="/usuarios/new/" class="btn btn-primary ml-1">Nuevo usuario</a>
+        </div>
         <tr>
             <?php
             require_once '../app/Helpers/form_helper.php';
@@ -101,7 +105,7 @@
             <td><?php echo $usuario['idioma'] ?></td>
             <td><?php echo $usuario['last_date'] ?></td>
             <td>
-                <a class="btn btn-success btn-sm" href="/usuarios/edit/">
+                <a class="btn btn-success btn-sm" href="/usuarios/edit/<?= urlencode($usuario['nombre'] ?? '') ?>">
                     <i class="fa-solid fas fa-edit"></i>
                 </a>
                 <a class="btn btn-primary btn-sm">

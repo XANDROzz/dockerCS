@@ -88,7 +88,7 @@
         <div class="card-body" id="card-table">
             <table class="table table-striped" id="tabla">
                 <tr>
-                    <th><a href="<?= $baseURL ?>?order=<?= $nextOrder['username'] . $orderExtra?>">Username</a></th>
+<!--                    <th><a href="--><?php //= $baseURL ?><!--?order=--><?php //= $nextOrder['username'] . $orderExtra?><!--">Username</a></th>-->
                     <th><a href="<?= $baseURL ?>?order=<?= $nextOrder['id_rol'] . $orderExtra?>">Rol</a></th>
                     <th><a href="<?= $baseURL ?>?order=<?= $nextOrder['salarioBruto'] . $orderExtra?>">Salario</a></th>
                     <th><a href="<?= $baseURL ?>?order=<?= $nextOrder['retencionIRPF'] . $orderExtra?>">Retencion</a></th>

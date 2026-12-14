@@ -39,6 +39,31 @@ class UsuarioController extends BaseController
         $this->view->showViews(array('templates/header.view.php', 'querys/usuarios.view.php', 'templates/footer.view.php'), $data);
     }
 
+    public function getUsuarioToEdit($email): void
+    {
+        $data = array(
+            'titulo' => 'Todos los Usuarios',
+            'breadcrumb' => ['Inicio', 'Consultas simples'],
+        );
+
+        $model = new UsuarioModel();
+        $data['usuario'] = $model->selectUsuarioToEdit($email);
+
+        $this->view->showViews(array('templates/header.view.php', 'querys/editUsuarios.view.php', 'templates/footer.view.php'), $data);
+    }
+
+    public function updateUsuario($nombre): void
+    {
+        $data = array(
+            'titulo' => 'Actualizar Usuario',
+            'breadcrumb' => ['Inicio', 'Consultas simples'],
+        );
+
+        $model = new UsuarioModel();
+        $usuario = $model->selectUsuarioToEdit($nombre);
+        $camposForm = [];
+    }
+
     public function login(bool $error = false): void
     {
         $this->view->show('login.view.php', ['error' => $error]);
@@ -67,16 +92,9 @@ class UsuarioController extends BaseController
         }
     }
 
-    public function getUsuarioToEdit($id_usuario): void
+    public function doLogout(): void
     {
-        $data = array(
-            'titulo' => 'Todos los Usuarios',
-            'breadcrumb' => ['Inicio', 'Consultas simples'],
-        );
-
-        $model = new UsuarioModel();
-        $model->selectUsuarioToEdit($id_usuario);
-
-        $this->view->showViews(array('templates/header.view.php', 'querys/editUsuarios.view.php', 'templates/footer.view.php'), $data);
+        session_destroy();
+        header('Location: /');
     }
 }

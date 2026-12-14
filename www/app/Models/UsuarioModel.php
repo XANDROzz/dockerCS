@@ -13,10 +13,9 @@ class UsuarioModel extends BaseDbModel {
     private const DEFAULT_ORDER_INDEX = 1;
     private const array ORDER_FIELDS = ["us.nombre", "us.id_rol", "us.email", "us.idioma", "us.last_date"];
     private const string SELECT_FROM = "SELECT us.nombre, ar.rol, us.email, us.idioma, us.last_date, us.baja FROM usuario_sistema us LEFT JOIN aux_rol ar ON us.id_rol = ar.id_rol";
-
     private const string SELECT_FROM_PASS = "SELECT us.nombre, ar.rol, us.email, us.idioma, us.last_date, us.baja, us.pass FROM usuario_sistema us LEFT JOIN aux_rol ar ON us.id_rol = ar.id_rol";
-
     private const string SELECT_COUNT_FROM = "SELECT COUNT(*) FROM usuario_sistema us LEFT JOIN aux_rol ar ON us.id_rol = ar.id_rol";
+    private const string UPDATE = " UPDATE usuario_sistema SET ";
 
     public function getAllUsuarios(): array {
         $sql = self::SELECT_FROM;
@@ -119,13 +118,26 @@ class UsuarioModel extends BaseDbModel {
         return $stmt->fetch();
     }
 
-    public function selectUsuarioToEdit($id_usuario)
+    public function selectUsuarioToEdit($nombre): array|false
     {
-        $sql = self::SELECT_FROM . " WHERE id_usuario = :id_usuario";
+        $sql = self::SELECT_FROM . " WHERE nombre = :nombre";
         $stmt = $this->pdo->prepare($sql);
-        $stmt->execute(['id_usuario' => $id_usuario]);
+        $stmt->execute(['nombre' => $nombre]);
         $row = $stmt->fetch();
         return $row;
+    }
+
+    public function updateUsuario($nombre, $cambios): bool
+    {
+        $condiciones = [];
+        $values = ['nombre' => $nombre];
+        foreach ($cambios as $cambio => $valor) {
+            $condiciones[] = "$cambio = :$cambio";
+            $values["$cambio"] = $valor;
+        }
+        $sql = self::UPDATE . implode(",", $condiciones) . " WHERE nombre = :nombre";
+        $stmt = $this->pdo->prepare($sql);
+        return $stmt->execute($values);
     }
 
 

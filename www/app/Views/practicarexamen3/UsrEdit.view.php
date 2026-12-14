@@ -54,7 +54,7 @@
                         <div class="col-12 col-lg-3">
                             <div class="mb-3">
                                 <label for="contraseña">contraseña:</label>
-                                <input type="text" class="form-control" name="pass" id="pass" value="" placeholder="">
+                                <input type="password" class="form-control" name="pass" id="pass" value="" placeholder="">
                                 <p class="text-danger small"><?= $errors['pass'] ?? '' ?></p>
                             </div>
                         </div>
